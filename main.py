@@ -1,9 +1,12 @@
 import glob
+import logging
 import os
 import subprocess
 
 import numpy as np
 import pandas as pd
+
+logging.basicConfig(format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', level=logging.INFO)
 
 tsv_in_path = r'data\in'
 tsv_out_path = r'data\out'
@@ -20,6 +23,19 @@ mod_list = [
     '2802810577',  # ab_mixu_legendary_lords
     '2985441419',  # ab_mixu_mousillon
     '2933920316',  # ab_mixu_shadowdancer
+    '2873961274',  # ovn_albion
+    '3134922105',  # ovn_araby
+    '2950121489',  # ovn_citidal_of_dusk
+    '3016830682',  # ovn_dread_king
+    '3065428074',  # ovn_fim_lord_nor
+    '2899955636',  # ovn_fimir
+    '3434034825',  # ovn_fishmen
+    '2989710828',  # ovn_grudgebringers
+    '2964597765',  # wez_speshul
+    '2794696516',  # landmarks_of_legend_wh3
+    '3175395411',  # calm_kislev
+    '2856936614',  # community_bugfix_mod
+    '3129043905',  # laf_ostankya_chicken_hut
     'vanilla',
 ]
 
@@ -42,12 +58,13 @@ def write_tsv(df, filename, header):
         df.loc[:, col] = df.loc[:, col].astype(str).str.lower()
     filepath = os.path.join(tsv_out_path, filename)
     os.makedirs(os.path.dirname(filepath), exist_ok=True)
+    logging.info(f'Writing to {filepath}')
     with open(filepath, 'wb') as buf:
         df.iloc[:0].to_csv(
             buf,
             sep='\t',
             index=False,
-            line_terminator='\n',
+            lineterminator='\n',
         )
         buf.write(f'{header}\n'.encode('utf8'))
         df.to_csv(
@@ -55,7 +72,7 @@ def write_tsv(df, filename, header):
             sep='\t',
             index=False,
             header=False,
-            line_terminator='\n',
+            lineterminator='\n',
         )
 
 
@@ -72,6 +89,7 @@ def reload_input_files():
             pack_file_path = os.path.join(mod_dir, pack_file_name)
         dest_path = os.path.join(tsv_in_path, pack_file_name.replace('!', '').replace('@', '')).replace('.pack', '')
         os.makedirs(dest_path, exist_ok=True)
+        logging.info(f'Reloading {pack_file_path}')
         out = subprocess.run([
             rpfm_cli_path,
             '--verbose',
@@ -129,6 +147,7 @@ def double_unit_sizes():
 
 def write_to_pack():
     dest_pack_file_path = r'D:\Steam\steamapps\common\Total War WARHAMMER III\data\!!!@@@200.pack'
+    logging.info(f'Writing to {dest_pack_file_path}')
     out = subprocess.run([
         rpfm_cli_path,
         '--verbose',
