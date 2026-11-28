@@ -302,7 +302,7 @@ _sorted_classes = {
 def get_class(row):
 
     cls = row['caste']
-    if row['key'] == 'wh_main_nor_cav_chaos_chariot':
+    if row['key'] == 'wh_main_nor_cav_chaos_chariot' or row['category'] == 'Chariot':
         cls = 'Chariot'
     if (cls in ['Melee Infantry', 'Missile Infantry']
         and row['category'] not in ['Weapon Team', 'Flamethrower Infantry']
@@ -331,7 +331,7 @@ def get_class(row):
         cls = 'SEM'
     if row['category'] in ['Magic Chariot', 'Support Infantry'] or 'War Drum' in row['name']:
         cls = 'Support'
-    if row['fly_speed'] > 0:
+    if row['fly_speed'] > 0 and cls != 'Chariot':
         cls = f'Flying {cls}'
     if row['category'] in ['Flying War Beasts'] or (cls == 'Flying Monstrous Infantry' and row['entity_size'] in ['medium', 'small']):
         cls = 'Flying War Beasts'
